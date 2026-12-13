@@ -12,7 +12,7 @@ return {
 		dependencies = { "williamboman/mason.nvim", "neovim/nvim-lspconfig" },
 		config = function()
 			require("mason-lspconfig").setup({
-				ensure_installed = { "lua_ls", "pyright", "ruff", "clangd", "taplo", "texlab", "ltex" },
+				ensure_installed = { "lua_ls", "pyright", "ruff", "clangd", "taplo", "texlab", "ltex_plus" },
 			})
 		end,
 	},
@@ -55,8 +55,8 @@ return {
 			-- })
 			-- vim.lsp.enable("texlab")
 
-			vim.lsp.config("ltex", {
-				cmd = { "ltex-ls" },
+			vim.lsp.config("ltex_plus", {
+				cmd = { "ltex-ls-plus" },
 				filetypes = { "tex", "plaintex", "bib", "markdown" },
 				root_markers = { ".git" },
 				capabilities = capabilities,
@@ -71,13 +71,13 @@ return {
 					},
 				},
 			})
-			vim.lsp.enable("ltex")
+			vim.lsp.enable("ltex_plus")
 
 			-- Setup ltex_extra and disable ltex for the scratchpad via LspAttach autocommand
 			vim.api.nvim_create_autocmd("LspAttach", {
 				callback = function(args)
 					local client = vim.lsp.get_client_by_id(args.data.client_id)
-					if client and client.name == "ltex" then
+					if client and client.name == "ltex_plus" then
 						if vim.api.nvim_buf_get_name(args.buf):match("scratchpad%.md$") then
 							vim.schedule(function()
 								vim.lsp.buf_detach_client(args.buf, client.id)
@@ -127,6 +127,15 @@ return {
 			})
 			vim.lsp.enable("lua_ls")
 
+			-- Homebrew's rust-analyzer (matches Homebrew's rustc; keep both updated with brew).
+			vim.lsp.config("rust_analyzer", {
+				cmd = { "rust-analyzer" },
+				filetypes = { "rust" },
+				root_markers = { "Cargo.toml", ".git" },
+				capabilities = capabilities,
+			})
+			vim.lsp.enable("rust_analyzer")
+
 			vim.lsp.config("clangd", {
 				cmd = {
 					"clangd",
@@ -167,7 +176,7 @@ return {
 							end, result.diagnostics)
 						end
 						
-						if client and client.name == "ltex" and result.uri and result.uri:match("scratchpad%.md$") then
+						if client and client.name == "ltex_plus" and result.uri and result.uri:match("scratchpad%.md$") then
 							result.diagnostics = {}
 						end
 					end

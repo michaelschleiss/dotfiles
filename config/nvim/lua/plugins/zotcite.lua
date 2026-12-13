@@ -1,5 +1,7 @@
 return {
 	"jalvesaq/zotcite",
+	-- Only on machines with a local Zotero database
+	cond = function() return vim.uv.fs_stat(vim.fn.expand("~/Zotero/zotero.sqlite")) ~= nil end,
 	pin = true,  -- IMPORTANT: Local patches in lsp.lua - don't update without reapplying
 	-- Patches applied to ~/.local/share/nvim/lazy/zotcite/lua/zotcite/lsp.lua:
 	--   1. Line ~318: Added 'return' after set_compl_region_rnw() for tex files
