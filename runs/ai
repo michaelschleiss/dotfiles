@@ -185,7 +185,9 @@ export SERENA_HOME="${XDG_CONFIG_HOME:-$HOME/.config}/serena"'
   # per shell and needed its own compinit when placed before runs/zsh's.
   remove_block_from_file "$HOME/.zshrc" "codex-completion"
 
-  add_block_to_file "$HOME/.zshrc" "ai-aliases" 'alias cc="claude --allow-dangerously-skip-permissions"'
+  add_block_to_file "$HOME/.zshrc" "ai-aliases" 'alias cc="claude --allow-dangerously-skip-permissions"
+alias claude-gcp="claude --settings \"\${CLAUDE_CONFIG_DIR:-\$HOME/.config/claude}/settings.vertex.json\""
+alias ccg="claude --settings \"\${CLAUDE_CONFIG_DIR:-\$HOME/.config/claude}/settings.vertex.json\" --allow-dangerously-skip-permissions"'
 
   log "Done"
 }
