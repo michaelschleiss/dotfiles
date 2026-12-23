@@ -136,7 +136,7 @@ desired = {
     '_managed_by': 'dev-env/runs/ai — do not edit, will be overridden',
     'type': 'stdio',
     'command': 'uvx',
-    'args': ['--from', 'git+https://github.com/michaelschleiss/paper-search-mcp', 'paper-search-mcp'],
+    'args': ['--with', 'mcp<2', '--from', 'git+https://github.com/michaelschleiss/paper-search-mcp', 'paper-search-mcp'],
     'env': {'PATH': '${HOME}/.local/bin:${PATH}'},
 }
 servers = d.get('mcpServers', {})
